@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>services</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" preload>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" preload>
+  <style>
+    h2 {
+      font-family: "Roboto", sans-serif;
+      font-size: 2rem;
+      color: black;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #af40ff;
+      border-radius: 2px;
+    }
+
+    .heading span {
+      color: rgb(201, 76, 208);
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #af40ff;
+      border-radius: 50%;
+      background-color: white;
+      padding: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .cardswiper {
+      position: relative;
+      z-index: 1;
+    }
+
+    .swiper-button-next:after,
+    .swiper-button-prev:after {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .swiper-button-next {
+      right: 0;
+      top: 200px;
+    }
+
+    .swiper-button-prev {
+      left: 0;
+    }
+
+    .service-card {
+      height: 400px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, border-top 0.3s ease;
+      border-top: 5px solid transparent;
+      background-color: white;
+      z-index: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-top: 15px solid #af40ff;
+      background-color: #f9f9f9;
+    }
+
+
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      display: block;
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      min-height: 320px;
+      background: linear-gradient(to bottom, #e3f5f7, #c1e8ed);
+      border-radius: 10px;
+      padding: 2em 1.5em;
+      margin: 15px;
+      text-decoration: none;
+      z-index: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+      color: #2c3e50;
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-bottom: 0.8em;
+      transition: all 0.5s ease-out;
+    }
+
+    .small-desc {
+      font-size: 1em;
+      font-weight: 400;
+      line-height: 1.6em;
+      color: #4a5568;
+      margin-bottom: 1.5em;
+      transition: all 0.5s ease-out;
+    }
+
+    .service-features {
+      list-style: none;
+      margin-bottom: 1.5em;
+    }
+
+    .service-features li {
+      position: relative;
+      padding-left: 25px;
+      margin-bottom: 0.5em;
+      font-size: 0.9em;
+      color: #4a5568;
+      transition: all 0.5s ease-out;
+    }
+
+    .service-features li:before {
+      content: "✓";
+      color: #3498db;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .go-corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      width: 2.5em;
+      height: 2.5em;
+      overflow: hidden;
+      top: 0;
+      right: 0;
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      border-radius: 0 10px 0 40px;
+      transition: all 0.3s ease;
+    }
+
+    .go-arrow {
+      margin-top: -4px;
+      margin-right: -4px;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .card:before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: -20px;
+      right: -20px;
+      background: linear-gradient(135deg, #2980b9, #2c3e50);
+      height: 40px;
+      width: 40px;
+      border-radius: 40px;
+      transform: scale(1);
+      transform-origin: 50% 50%;
+      transition: transform 0.5s ease-out;
+    }
+
+    .card:hover:before {
+      transform: scale(25);
+    }
+
+    .card:hover .small-desc,
+    .card:hover .service-features li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .card:hover .card-title {
+      color: #ffffff;
+    }
+
+    .card:hover .service-features li:before {
+      color: #fff;
+    }
+
+    .card:hover .go-corner {
+      background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.7));
+    }
+
+    .card:hover .go-arrow {
+      color: #2980b9;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .services-container {
+        padding: 15px;
+      }
+
+      .card {
+        max-width: 100%;
+        margin: 10px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        min-height: 280px;
+        padding: 1.5em 1.2em;
+      }
+
+      .card-title {
+        font-size: 1.3em;
+      }
+
+      .small-desc {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top road-navbar">
+    <div class="container-fluid">
+      <img src="images/klogobg.svg" class="logo-img" alt="Logo">
+
+       <div class="logo-container" id="logoContainer">
+  <img src="./images/bluecarr.gif" alt="Car" class="car-img" loading="lazy">
+  <div class="logo-brand">
+    <span class="brand-text">Kumaran Travels</span>
+    <span class="brand-textname">Kumaran Travels</span>
+  </div>
+</div>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center road-nav">
+          <!-- Road line (CSS pseudo-element) will appear here -->
+          <li class="nav-item road-item">
+            <a class="nav-link" href="index.html">🏠 Home</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="service.html">🚗 Services</a>
+          </li>
+          <li class="nav-item dropdown road-item">
+            <a class="nav-link dropdown-toggle" href="#" id="domesticDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              🏝️ Domestic Packages
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="domesticDropdown">
+              <li><a class="dropdown-item" href="tamilnadu.html">Tamil Nadu</a></li>
+              <li><a class="dropdown-item" href="kerala.html">Kerala</a></li>
+              <li><a class="dropdown-item" href="karnataka.html">Karnataka</a></li>
+              <li><a class="dropdown-item" href="andra.html">Andhra</a></li>
+            </ul>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="international.html"> ✈️ International Packages</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="about.html">ℹ️ About Us</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="contact.html"> 📞Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Services Section -->
+  <section class="py-5 bg-light">
+    <div class="container text-center cardswiper">
+
+      <h1 class="text-center heading" data-aos="fade-up">Our <span>Kumaran Travels</span></h1>
+      <h2 class="mb-4" data-aos="fade-up">Services</h2>
+      <p class="text-center m-3" data-aos="fade-up">We are fully equipped with a wide range of the latest vehicles, including Tempo
+        Travellers, buses, Urbania vans, Innova, Innova Crysta, Innova Hycross, Fortuner, Ertiga, Etios, and Dzire</p>
+
+      <div class="swiper mySwiper" data-aos="zoom-in-up">
+        <div class="swiper-wrapper">
+          <!-- Local Trip -->
+          <div class="swiper-slide" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-card shadow-sm">
+              <img src="./images/car5.jpg" class="card-img-top img-fluid" alt="Local Trip" loading="lazy">
+              <div class="card-body mt-3">
+                <h5 class="card-title">Local Trip</h5>
+                <p class="card-text">Reliable city rides with flexible hours and trained drivers.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outstation -->
+          <div class="swiper-slide" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-card shadow-sm">
+              <img src="./images/carrs4.jpg" class="card-img-top img-fluid" alt="Outstation" loading="lazy">
+              <div class="card-body mt-3">
+                <h5 class="card-title">Outstation</h5>
+                <p class="card-text">Comfortable long-distance travel to any city in India.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hourly Rental -->
+          <div class="swiper-slide" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-card shadow-sm">
+              <img src="./images/carrs3.jpg" class="card-img-top img-fluid" alt="Hourly Rental" loading="lazy">
+              <div class="card-body mt-3">
+                <h5 class="card-title">Hourly Rental</h5>
+                <p class="card-text">Pay only for the hours you need. Flexible packages available.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corporate Travel -->
+          <div class="swiper-slide" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-card shadow-sm">
+              <img src="./images/carrs2.jpg" class="card-img-top img-fluid" alt="Corporate Travel" loading="lazy">
+              <div class="card-body mt-3">
+                <h5 class="card-title">Corporate Travel</h5>
+                <p class="card-text">Professional transport solutions for your business.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Airport Cab -->
+          <div class="swiper-slide" data-aos="fade-up" data-aos-delay="500">
+            <div class="service-card shadow-sm">
+              <img src="images/carrs1.jpg" class="card-img-top img-fluid" alt="Airport Cab" loading="lazy">
+              <div class="card-body mt-3">
+                <h5 class="card-title">Airport Cab</h5>
+                <p class="card-text">On-time airport pickups and drops with tracking support.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="services-container">
+    <!-- Local Trips Card -->
+    <div class="card">
+      <p class="card-title">Local Trips</p>
+      <p class="small-desc">
+        Explore your city's hidden gems with our expert-guided tours. Perfect for day trips and weekend getaways.
+      </p>
+      <ul class="service-features">
+        <li>Customizable itineraries</li>
+        <li>Knowledgeable local drivers</li>
+        <li>Affordable hourly rates</li>
+      </ul>
+      <div class="go-corner">
+        <div class="go-arrow">🚗</div>
+      </div>
+    </div>
+
+    <!-- Outstation Travel Card -->
+    <div class="card">
+      <p class="card-title">Outstation Travel</p>
+      <p class="small-desc">
+        Comfortable long-distance journeys with well-maintained vehicles for stress-free road trips.
+      </p>
+      <ul class="service-features">
+        <li>One-way & round trips</li>
+        <li>Multiple vehicle classes</li>
+        <li>24/7 road assistance</li>
+      </ul>
+      <div class="go-corner">
+        <div class="go-arrow">🚗</div>
+      </div>
+    </div>
+
+    <!-- Corporate Travel Card -->
+    <div class="card">
+      <p class="card-title">Corporate Travel</p>
+      <p class="small-desc">
+        Professional transportation solutions tailored for your business needs and executive comfort.
+      </p>
+      <ul class="service-features">
+        <li>Dedicated account manager</li>
+        <li>Monthly billing options</li>
+        <li>Premium luxury fleet</li>
+      </ul>
+      <div class="go-corner">
+        <div class="go-arrow">🚗</div>
+      </div>
+    </div>
+
+    <!-- Airport Cabs Card -->
+    <div class="card">
+      <p class="card-title">Airport Cabs</p>
+      <p class="small-desc">
+        Reliable airport transfers with real-time flight tracking and professional meet-and-greet service.
+      </p>
+      <ul class="service-features">
+        <li>Flight monitoring</li>
+        <li>Waiting time included</li>
+        <li>Multiple pickup locations</li>
+      </ul>
+      <div class="go-corner">
+        <div class="go-arrow">🚗</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="card-title">Hourly Rental</p>
+      <p class="small-desc">
+        Flexible vehicle rentals by the hour for your short-term transportation needs across the city.
+      </p>
+      <ul class="service-features">
+        <li>Minimum 2-hour booking</li>
+        <li>Unlimited kilometers</li>
+        <li>Instant extension option</li>
+        <li>Multiple vehicle options</li>
+      </ul>
+      <div class="go-corner">
+        <div class="go-arrow">🚗</div>
+      </div>
+    </div>
+
+    <!-- Friendly Pricing Card -->
+    <div class="card">
+      <div class="price-badge">Best Value</div>
+      <p class="card-title">Friendly Pricing</p>
+      <p class="small-desc">
+        Transparent, competitive pricing with no hidden charges and special discounts for regular customers.
+      </p>
+      <ul class="service-features">
+        <li>No surge pricing</li>
+        <li>Loyalty rewards program</li>
+
+      </ul>
+      <div class="go-corner">
+        <div class="go-arrow">🚗</div>
+      </div>
+    </div>
+  </div>
+
+
+  <a href="https://wa.me/918508229704?text=Hello%2C%20I%20am%20interested%20in%20your%20tour%20packages."
+    class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span class="whatsapp-badge"></span>
+  </a>
+
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-center">
+        <div class="col-md-4 mb-4">
+          <h5>About Us</h5>
+          <p>
+            We offer safe, comfortable, and reliable travel solutions for local, outstation, airport, and corporate
+            needs across Tamil Nadu and beyond. Our goal is to make your journey memorable and hassle-free.
+          </p>
+        </div>
+        <div class="col-md-4 mb-4 footerlinks">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tamilnadu.html">Domestic Packages</a></li>
+            <li><a href="international.html">International Packages</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact</h5>
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>123, Anna Nagar, Madurai, Tamil Nadu</span>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <span>info@carrentaltours.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+
+      // Initialize Swiper
+      const swiper = new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        },
+        breakpoints: {
+          768: { slidesPerView: 2 },
+          992: { slidesPerView: 3 }
+        }
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

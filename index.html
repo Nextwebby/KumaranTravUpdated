@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Car Tours & Travels</title>
+  <!-- Bootstrap and Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Edu+SA+Hand:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merienda:wght@300..900&family=My+Soul&family=Pacifico&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+ <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top road-navbar">
+    <div class="container-fluid">
+      <img src="images/klogobg.svg" class="logo-img" alt="Logo">
+    
+      <!-- <div class="logo-container" id="logoContainer">
+        <div class="logo-brand">
+          <a class="navbar-brand d-flex align-items-center m-0" href="#">
+            <img src="./images/klogobg.svg" class="logo-img" alt="Logo">
+            <span class="ms-3">Kumaran Travels</span>
+          </a>
+
+        </div>
+        <div class="rope-line"></div>
+
+        <img src="./images/bluecarr.gif" alt="Car" class="car-img" loading="lazy">
+      </div> -->
+  <div class="logo-container" id="logoContainer">
+  <img src="./images/bluecarr.gif" alt="Car" class="car-img" loading="lazy">
+  <div class="logo-brand">
+    <span class="brand-text">Kumaran Travels</span>
+    <span class="brand-textname">Kumaran Travels</span>
+  </div>
+</div>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center road-nav">
+
+          <li class="nav-item road-item">
+            <a class="nav-link" href="index.html">🏠 Home</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="service.html">🚗 Services</a>
+          </li>
+          <li class="nav-item dropdown road-item">
+            <a class="nav-link dropdown-toggle" href="#" id="domesticDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              🏝️ Domestic Packages
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="domesticDropdown">
+              <li><a class="dropdown-item" href="tamilnadu.html">Tamil Nadu</a></li>
+              <li><a class="dropdown-item" href="kerala.html">Kerala</a></li>
+              <li><a class="dropdown-item" href="karnataka.html">Karnataka</a></li>
+              <li><a class="dropdown-item" href="andra.html">Andhra</a></li>
+            </ul>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="international.html"> ✈️ International Packages</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="about.html">ℹ️ About Us</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="contact.html"> 📞Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div id="logo-loader">
+    <img src="./images/klogobg.svg" alt="Logo" class="loader-logo">
+  </div>
+  <!-- first Section -->
+  <section id="home">
+    <div class="slideshow-container">
+      <div class="slide"></div>
+      <div class="slide"></div>
+      <div class="slide"></div>
+      <div class="slide"></div>
+      <div class="firstcontent">
+        <h1>Your Journey Begins Here</h1>
+        <p>Explore India & Beyond with Comfort and Luxury</p>
+        <a href="tamilnadu.html" class="btn firstbtn">Explore Tours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section class="content-section">
+    <div class="container ourstory">
+      <h2 class="mb-5 text-center" data-aos="fade-up">Our Story</h2>
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h3>Our Journey Since 2011</h3>
+          <p>Kumaran Travels with over <span class="highlight">15 years</span> of expertise in the transportation
+            industry based in coimbatore and madurai. We providing trusted and efficient ground transportation solurins
+            and international solutins for individual and corporate clients.</p>
+          <p>Our team of experienced professionalsand drivers is well-versed in the best routes and destinations in and
+            around coimbatore and maduraai commited to making you journey comfortable, secure and enjoyable.</p>
+          <h3 class="text-center text-danger">"Your Safety is our Priority"</h3>
+        </div>
+        <div class="col-lg-6">
+          <div class="image-content">
+            <img src="./images/finalurban.png" class="img-fluid" alt="kumaran Travels Fleet" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Packages -->
+  <section class="bg-light">
+    <div class="container topdestination my-5 text-center">
+      <div class="cargif-container">
+        <div class="cargif-wrapper">
+          <img class="cargif-img" src="./images/gifimage.webp" alt="Scrolling Image" loading="lazy">
+        </div>
+        <h1 class="text-center heading" data-aos="fade-up">Our <span>Kumaran Travels</span></h1>
+
+      </div>
+      <h2 class="mb-5 text-center" data-aos="fade-up">Top Destinations</h2>
+      <div class="carousel-wrapper mt-2">
+        <div class="carousel-container" id="carousel">
+          <div class="carousel-image">
+            <img id="carousel-img" src="./images/kodaiii.jpg" alt="Image" class="img-fluid" loading="lazy">
+          </div>
+          <div class="carousel-content">
+            <h3 id="carousel-title">Kodaikanal</h3>
+            <p id="carousel-text">If you've ever dreamt of being pampered by the lulling lullabies of Nature, and being
+              embraced affectionately by the cool breeze that flows in from picturesque hill slopes, then Kodaikanal is
+              indeed the place to be in to make those dreams come true. The scenic beauty of Kodaikanal never ceases to
+              amaze travellers</p>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button onclick="prevSlide()" class="mt-5">Prev</button>
+          <button onclick="nextSlide()" class="mt-5">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="choose text-center py-5">
+    <div class="container text-center">
+      <h2 class="mb-4" data-aos="fade-up">Why Choose us</h2>
+      <div class="row text-center">
+        <div class="col-md-3 mb-4" data-aos="zoom-in">
+          <div class="e-card playing">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="infotop">
+              <i class="fa-solid fa-car-rear text-primary"></i>
+              <br>
+              <div class="names">
+                <h5 class="fw-semibold">Well luxuries fleet</h5>
+                <p class="text-white">Choose from sedans, SUVs, tempo travellers & luxury cars.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="zoom-in">
+          <div class="e-card playing">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="infotop">
+              <i class="bi bi-person-check-fill fs-1 text-success mb-2"></i>
+              <br>
+              <div class="names">
+                <h5 class="fw-semibold">Verified Drivers</h5>
+                <p class="text-white">Choose from sedans, SUVs, tempo travellers & luxury cars.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="zoom-in">
+          <div class="e-card playing">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="infotop">
+              <i class="bi bi-clock-history fs-1 text-warning mb-2"></i>
+              <br>
+              <div class="names">
+                <h5 class="fw-semibold">24/7 Availability</h5>
+                <p class="text-white">Round-the-clock service for all your travel needs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="zoom-in">
+          <div class="e-card playing">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="infotop">
+              <i class="bi bi-geo-alt-fill fs-1 text-danger mb-2"></i>
+              <br>
+              <div class="names">
+                <h5 class="fw-semibold">Pan-Tamil Nadu Reach</h5>
+                <p class="text-white">Serving all major cities, towns, and destinations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Available Cars -->
+  <section id="cars" class="cars-section" data-aos="fade">
+    <div class="container text-center">
+      <div class="cargif-container">
+        <div class="cargif-wrapper">
+          <img class="cargif-img" src="./images/bluecarr.gif" alt="Scrolling Image" loading="lazy">
+        </div>
+        <h1 class="text-center heading" data-aos="fade-up">Our <span>Kumaran Travels</span></h1>
+
+      </div>
+      <div class="carheader">
+        <h2 class="mb-4" data-aos="fade-up">Available Cars</h2>
+        <div class="carousel-nav">
+          <button class="nav-btn prev-btn">&larr;</button>
+          <button class="nav-btn next-btn">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="car-carousel-container" data-aos="zoom-in">
+        <div class="car-carousel">
+          <!-- car 1 -->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Econnomic</div>
+            <div class="car-image">
+              <img src="./images/etiosss.jpg" alt="Crysta-1" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Etios</h3>
+            </div>
+          </div>
+
+          <!-- car 2 -->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Economic</div>
+            <div class="car-image">
+              <img src="./images/cardzire.jpg" alt="etios" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Dzire</h3>
+            </div>
+          </div>
+
+          <!-- car 3 -->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Premium</div>
+            <div class="car-image">
+              <img src="./images/ertiga.webp" alt="tempo" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Ertiga</h3>
+            </div>
+          </div>
+
+          <!-- car 4 -->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Luxury</div>
+            <div class="car-image">
+              <img src="./images/lsedan.jpg" alt="lsedan" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Etios</h3>
+            </div>
+          </div>
+
+          <!--card 5-->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Luxury</div>
+            <div class="car-image">
+              <img src="./images/Crysta-1.jpg" alt="crysta" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Crysta</h3>
+            </div>
+          </div>
+
+          <!-- car 6 -->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Premium</div>
+            <div class="car-image">
+              <img src="./images/for.jpg" alt="for" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Fortuner</h3>
+            </div>
+          </div>
+
+          <!-- car 7-->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Economic</div>
+            <div class="car-image">
+              <img src="./images/fortunerrr.jpg" alt="fortunerrr" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Fortuner</h3>
+            </div>
+          </div>
+
+          <!-- car 8 -->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Luxury</div>
+            <div class="car-image">
+              <img src="./images/fortuner111.jpg" alt="fortuner111" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Fortuner</h3>
+            </div>
+          </div>
+
+          <!--card 9-->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Deluxe</div>
+            <div class="car-image">
+              <img src="./images/Urbaniaaa.jpg" alt="urbaniaaa" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Urbania</h3>
+            </div>
+          </div>
+
+          <!--card 10-->
+          <div class="car-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="car-badge">Deluxe</div>
+            <div class="car-image">
+              <img src="./images/tempo.jpg" alt="tempo" class="img-fluid" loading="lazy">
+            </div>
+            <div class="car-info">
+              <h3>Tempo</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testsection">
+    <div class="testimonials-container">
+      <div class="section-header">
+        <h2 class="text-center mb-4" data-aos="fade-up">Trusted by Thousands</h2>
+        <p>Don't just take our word for it. Here's what our customers say about their experience.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p class="testimonial-text">
+            This platform has completely transformed how we do business. The automation features saved us over 20 hours
+            per week, allowing our team to focus on strategic work.
+          </p>
+          <div class="customer-info">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="customer-avatar"
+              loading="lazy">
+            <div class="customer-details">
+              <h4>Uma</h4>
+              <p></p>
+              <div class="rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p class="testimonial-text">
+            The customer support is exceptional. Any issues we've had were resolved within hours. The platform is
+            intuitive and has everything we need in one place.
+          </p>
+          <div class="customer-info">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="customer-avatar"
+              loading="lazy">
+            <div class="customer-details">
+              <h4>Kavi</h4>
+              <p></p>
+              <div class="rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p class="testimonial-text">
+            We saw a 40% increase in conversions after implementing their solution. The analytics dashboard alone is
+            worth
+            the price - so much insight in one place.
+          </p>
+          <div class="customer-info">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma Rodriguez" class="customer-avatar"
+              loading="lazy">
+            <div class="customer-details">
+              <h4>Nagesh</h4>
+              <p></p>
+              <div class="rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-number" data-target="4.9" data-suffix="/5" data-decimals="1">0</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="98" data-suffix="%" data-decimals="0">0</div>
+          <div class="stat-label">Customer Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="10000" data-suffix="+" data-decimals="0">0</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Top Arrow -->
+  <section class="arrow">
+    <a href="#home" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </a>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrapper">
+    <img class="marquee-img" src="./images/gifimage.webp" alt="Scrolling Image" loading="lazy">
+  </div>
+
+
+  <!-- Side Panel -->
+  <div class="side-panel" id="panel">
+    <div class="tab-button" onclick="togglePanel()">
+      Packages
+      <img src="./images/car-removebg-preview.png" alt="Car icon" loading="lazy">
+    </div>
+    <div class="panel-header">
+      <h3>Custom Packages</h3>
+    </div>
+
+    <div class="panel-content">
+      <form onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required pattern="[A-Za-z\s\-']+"
+            title="Only letters and spaces allowed">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="Mobile Number" required pattern="\d{10}" maxlength="10"
+            title="Enter a valid 10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" placeholder="Place" required pattern="[A-Za-z\s]+"
+            title="Only letters and spaces allowed">
+        </div>
+
+        <div class="form-group">
+          <label for="days">Days</label>
+          <input type="number" placeholder="No of Days" id="days" required min="1">
+        </div>
+
+        <div class="form-group">
+          <label for="members">People</label>
+          <input type="number" placeholder="No of Members" id="members" required min="1">
+        </div>
+
+        <div class="form-group">
+          <label for="car">Vehicle</label>
+          <select id="car" required>
+            <option value="">Select</option>
+            <option value="Sedan">Sedan</option>
+            <option value="SUV">SUV</option>
+            <option value="Innova">Innova</option>
+            <option value="Traveller">Tempo</option>
+          </select>
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+
+
+  <!-- Floating Boy -->
+  <div class="boy-container" id="boyContainer">
+    <img src="./images/driver-removebg-preview.png" alt="Driver" class="boy" loading="lazy">
+
+    <div class="toolbar">
+      <p>"Your Safety is our first Priority" <br>- KUMARAN TRAVELS</p>
+    </div>
+
+  </div>
+
+
+  <a href="https://wa.me/918508229704?text=Hello%2C%20I%20am%20interested%20in%20your%20tour%20packages."
+    class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span class="whatsapp-badge"></span>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-center">
+        <div class="col-md-4 mb-4">
+          <h5>About Us</h5>
+          <p>
+            We offer safe, comfortable, and reliable travel solutions for local, outstation, airport, and corporate
+            needs across Tamil Nadu and beyond. Our goal is to make your journey memorable and hassle-free.
+          </p>
+        </div>
+        <div class="col-md-4 mb-4 footerlinks">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tamilnadu.html">Domestic Packages</a></li>
+            <li><a href="international.html">International Packages</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact</h5>
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>123, Anna Nagar, Madurai, Tamil Nadu</span>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <span>info@carrentaltours.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Optimized JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+
+  <script>
+
+
+
+
+    // Navbar functionality
+    document.addEventListener("DOMContentLoaded", function () {
+      const navLinks = document.querySelectorAll(".nav-link:not(.dropdown-toggle)");
+      const dropdownItems = document.querySelectorAll(".dropdown-item");
+      const navbarToggler = document.querySelector(".navbar-toggler");
+      const navbarCollapse = document.querySelector("#navbarNav");
+
+      // Close navbar when clicking regular nav links (not dropdown toggle)
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth < 992 && navbarToggler.offsetParent !== null) {
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+            bsCollapse.hide();
+          }
+        });
+      });
+
+      // Close navbar when clicking dropdown items
+      dropdownItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          if (window.innerWidth < 992 && navbarToggler.offsetParent !== null) {
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+            bsCollapse.hide();
+          }
+        });
+      });
+    });
+  </script>
+
+  <script>
+    // Initialize AOS after DOM is loaded
+    document.addEventListener('DOMContentLoaded', function () {
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+
+      // Initialize Swiper
+      const swiper = new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        },
+        breakpoints: {
+          768: { slidesPerView: 2 },
+          992: { slidesPerView: 3 }
+        }
+      });
+
+      // Carousel data
+      const carouselData = [
+        {
+          img: "images/ootyyy.jpg",
+          title: 'Ooty',
+          text: 'Ooty, the Queen of Hill stations, welcomes you with mesmerising meadows, soothing environment, cool weather and a wide array of sightseeing places to visit and admire. Each tourist attraction in Ooty promises a unique and lively experience that will leave you in awe for many days to come'
+        },
+        {
+          img: "images/mdu.jpg",
+          title: 'Madurai',
+          text: 'Madurai is built around the Koodal Azhagar temple and Meenakshi Temple, which acted as the geographic and ritual centre of the ancient city of Madurai. The city is divided into a number of concentric quadrangular streets around the temple.'
+        },
+        {
+          img: "images/kanyakumari.jpg",
+          title: 'Kanniyakumari',
+          text: 'Kanniyakumari is a special destination in many different ways. It is the southernmost tip of the mainland of India. Three major water bodies: the Arabian Sea, Bay of Bengal and the Indian Ocean converge right here in Kanniyakumari. Such a geographically blessed destination is rare and these features make Kanniyakumari one of the most visited places in India annually.'
+        },
+        {
+          img: "images/thanjavur.jpg",
+          title: 'Thanjavur',
+          text: 'Stretches of temples that speak volumes about the brilliance of Dravidian architecture that is what Thanjavur is in one glimpse. However this historic city is much more than that. Arrive at the destination and be wondered about the breadth of lush green paddy fields that offer an absolute feast to the eyes. Then comes the sheer splendour of the world-famous Thanjavur Paintings.'
+        }
+      ];
+
+      // Carousel functionality
+      let currentIndex = 0;
+      let intervalId;
+      const carouselImg = document.getElementById('carousel-img');
+      const carouselTitle = document.getElementById('carousel-title');
+      const carouselText = document.getElementById('carousel-text');
+
+      function updateSlide() {
+        carouselImg.style.opacity = 0;
+        setTimeout(() => {
+          carouselImg.src = carouselData[currentIndex].img;
+          carouselTitle.textContent = carouselData[currentIndex].title;
+          carouselText.textContent = carouselData[currentIndex].text;
+          carouselImg.style.opacity = 1;
+        }, 300);
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % carouselData.length;
+        updateSlide();
+        resetAutoSlide();
+      }
+
+      function prevSlide() {
+        currentIndex = (currentIndex - 1 + carouselData.length) % carouselData.length;
+        updateSlide();
+        resetAutoSlide();
+      }
+
+      function startAutoSlide() {
+        intervalId = setInterval(nextSlide, 4000);
+      }
+
+      function resetAutoSlide() {
+        clearInterval(intervalId);
+        startAutoSlide();
+      }
+
+      // Initialize carousel
+      updateSlide();
+      startAutoSlide();
+
+      // Car carousel functionality
+      const carCarousel = document.querySelector('.car-carousel');
+      const carCards = document.querySelectorAll('.car-card');
+      const prevBtn = document.querySelector('.prev-btn');
+      const nextBtn = document.querySelector('.next-btn');
+      const container = document.querySelector('.car-carousel-container');
+
+      let carCurrentIndex = 0;
+      let cardsToShow = getCardsToShow();
+      let cardWidth = getCardWidth();
+
+      function getCardsToShow() {
+        if (window.innerWidth <= 576) return 1;
+        if (window.innerWidth <= 992) return 2;
+        return 3;
+      }
+
+      function getCardWidth() {
+        const containerWidth = container.offsetWidth;
+        const gap = 20;
+        return (containerWidth - (gap * (cardsToShow - 1))) / cardsToShow;
+      }
+
+      function updateCarousel() {
+        cardsToShow = getCardsToShow();
+        cardWidth = getCardWidth();
+        const scrollAmount = carCurrentIndex * (cardWidth + 20);
+        carCarousel.style.transform = `translateX(-${scrollAmount}px)`;
+        updateButtons();
+      }
+
+      function updateButtons() {
+        const maxIndex = Math.max(carCards.length - cardsToShow, 0);
+        prevBtn.disabled = carCurrentIndex <= 0;
+        nextBtn.disabled = carCurrentIndex >= maxIndex;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (carCurrentIndex > 0) {
+          carCurrentIndex--;
+          updateCarousel();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const maxIndex = Math.max(carCards.length - cardsToShow, 0);
+        if (carCurrentIndex < maxIndex) {
+          carCurrentIndex++;
+          updateCarousel();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        carCurrentIndex = 0;
+        updateCarousel();
+      });
+
+      // Initialize car carousel
+      updateCarousel();
+
+      // Stats counter animation
+      const counters = document.querySelectorAll('.stat-number');
+      counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const decimals = parseInt(counter.getAttribute('data-decimals')) || 0;
+        const suffix = counter.getAttribute('data-suffix') || '';
+        let count = 0;
+        const speed = 200;
+        const increment = target / speed;
+
+        const updateCounter = () => {
+          if (count < target) {
+            count += increment;
+            counter.innerText = parseFloat(count).toFixed(decimals) + suffix;
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.innerText = target.toFixed(decimals) + suffix;
+          }
+        };
+
+        updateCounter();
+      });
+
+      // Side panel functionality
+      const panel = document.getElementById("panel");
+
+      window.togglePanel = function () {
+        panel.classList.toggle("active");
+      };
+
+      document.addEventListener("click", function (event) {
+        const isClickInside = panel.contains(event.target);
+        const isTabButton = event.target.classList.contains('tab-button') || event.target.closest('.tab-button');
+        if (!isClickInside && !isTabButton && panel.classList.contains("active")) {
+          panel.classList.remove("active");
+        }
+      });
+
+      window.sendToWhatsApp = function (event) {
+        event.preventDefault();
+
+        // Collect form values
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const destination = document.getElementById("destination").value;
+        const days = document.getElementById("days").value;
+        const members = document.getElementById("members").value;
+        const car = document.getElementById("car").value;
+
+        // Compose WhatsApp message
+        const message = `Tour Enquiry:
+Name: ${name}
+Phone: ${phone}
+Destination: ${destination}
+Days: ${days}
+People: ${members}
+Vehicle: ${car}`;
+
+        const whatsappNumber = "918508229704";
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+
+        // Reset form and close panel
+        document.querySelector(".side-panel form").reset();
+        panel.classList.remove("active");
+      }
+
+
+      // Floating boy animation
+      const boy = document.getElementById('boyContainer');
+
+      function showBoy() {
+        boy.classList.add('show');
+        setTimeout(() => {
+          boy.classList.remove('show');
+        }, 4000);
+      }
+
+      showBoy();
+      setInterval(showBoy, 10000);
+
+      // Loader functionality
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          const loader = document.getElementById("loader-wrapper");
+          if (loader) {
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
+          }
+        }, 2000);
+      });
+    });
+
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        document.getElementById("logo-loader").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+      }, 2000); // 2000ms = 2 seconds
+    });
+  </script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

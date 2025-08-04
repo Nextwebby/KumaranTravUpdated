@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #8e44ad;
+      --secondary: #e67e22;
+      --accent: #27ae60;
+      --light: #f5f6fa;
+      --dark: #2c3e50;
+      --text: #34495e;
+    }
+
+    body {
+      background-image: url("images/features-background1.jpg");
+      color: var(--text);
+      font-family: "Roboto", sans-serif;
+    }
+
+    .hero {
+      position: relative;
+      height: 60vh;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .destination-header {
+      margin-bottom: 2rem;
+    }
+
+    .destination-title {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .destination-tagline {
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .car-marker {
+      transform-origin: center center;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .car-marker img {
+      width: 48px;
+      height: 48px;
+      transform-origin: center center;
+      filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+      animation: bounce 0.5s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0) rotate(var(--rotation));
+      }
+
+      to {
+        transform: translateY(-1px) rotate(var(--rotation));
+      }
+    }
+
+    .day-card {
+      border-left: 5px solid var(--primary);
+      background-color: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .day-number {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .highlight-box {
+      background-color: rgba(231, 76, 60, 0.05);
+      border-left: 4px solid var(--secondary);
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      color: var(--dark);
+      font-style: italic;
+    }
+
+    .btn-book {
+      background: linear-gradient(744deg, #af40ff, #a9a1dc 60%, #05e7f7);
+      color: white;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      border: none;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-book:hover {
+      background-image: linear-gradient(120deg,
+          rgb(175, 224, 61) 0%,
+          rgb(117, 240, 134) 100%);
+    }
+
+    .section-title h3 {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .section-title p {
+      color: var(--dark);
+    }
+
+    .custom-back-btn {
+      color: rgb(161, 23, 203);
+      background-color: transparent;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      border-radius: 50px;
+      padding: 8px 20px;
+    }
+
+    .custom-back-btn:hover {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    .custom-back-btn:hover svg {
+      transition: transform 0.3s ease;
+    }
+
+    .custom-back-btn:hover svg {
+      transform: translateX(-4px);
+    }
+
+    /* Route selector styles */
+    .route-selector {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .route-selector select {
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+
+    /* Custom red location icon */
+    .red-icon {
+      background-color: red;
+      border-radius: 50%;
+      border: 2px solid white;
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .red-icon::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid red;
+    }
+
+    /* Intermediate point markers */
+    .waypoint-icon {
+      background-color: #3498db;
+      border-radius: 50%;
+      border: 2px solid white;
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    /* Route point tags */
+    .route-point-tag {
+      position: absolute;
+      background: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      margin-top: -10px;
+      z-index: 100;
+    }
+
+    .route-point-tag::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid white;
+    }
+
+    .distance-badge {
+      background-color: var(--accent);
+      color: white;
+      font-size: 10px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    /* Destination tag styling */
+    .destination-tag {
+      background-color: rgba(255, 0, 0, 0.1);
+      border-left: 3px solid red;
+    }
+
+    /* Hide routing machine controls */
+    .leaflet-routing-container {
+      display: none;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .package-selector-container {
+      position: relative;
+      min-width: 200px;
+    }
+
+    .package-selector {
+      background-color: whitesmoke;
+      color: #7d3c98;
+      border: 2px solid #e67e22;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-weight: 500;
+      appearance: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: medium;
+      width: 100%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .package-selector:hover {
+      background-color: #f8f6f9;
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .package-selector:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.3);
+    }
+
+    .selector-arrow {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: white;
+    }
+
+    .package-selector option {
+      opacity: 0;
+      animation: slideIn 0.3s forwards;
+      padding: 8px 15px;
+      transition: all 0.2s ease;
+    }
+
+    .package-selector option:hover {
+      background-color: #8e44ad;
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .animated-badge {
+      display: inline-block;
+      animation: bounce 0.6s ease infinite alternate, pulse 1.5s ease infinite;
+      transform-origin: center;
+    }
+
+    .package-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    .package-card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .package-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .package-header {
+      display: flex;
+      justify-content: start;
+      margin-bottom: 15px;
+
+
+    }
+
+    .package-badge {
+      background-color: #1d8222;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-weight: bold;
+      margin-right: 15px;
+      font-size: 0.9rem;
+      width: fit-content;
+    }
+
+    .package-header h3 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 1.3rem;
+    }
+
+    .package-activities {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .package-activities li {
+      margin-bottom: 8px;
+      color: #34495e;
+    }
+
+    .package-highlight {
+      background-color: rgba(231, 76, 60, 0.05);
+      border-left: 4px solid #e67e22;
+      padding: 15px;
+      border-radius: 5px;
+      color: #2c3e50;
+      font-style: italic;
+    }
+
+    .package-selector::-ms-expand {
+      display: none;
+    }
+
+    .package-selector {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .custom-back-btn {
+        padding: 8px 12px;
+        /* Smaller padding on mobile */
+      }
+
+      .destination_nages {
+        margin-bottom: 20px;
+      }
+    }
+
+    .custom-dropdown {
+      position: relative;
+      width: 220px;
+      font-family: "Segoe UI", sans-serif;
+      z-index: 10;
+    }
+
+    .custom-dropdown .selected {
+      background-color: whitesmoke;
+      border: 2px solid #e67e22;
+      border-radius: 50px;
+      padding: 10px 20px;
+      cursor: pointer;
+      color: #7d3c98;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .custom-dropdown .dropdown-list {
+      position: absolute;
+      width: 100%;
+      margin-top: 10px;
+      padding: 0;
+      list-style: none;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+
+    .custom-dropdown.open .dropdown-list {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    .custom-dropdown .dropdown-list li {
+      padding: 5px 10px;
+      border-radius: 50px;
+      margin: 6px 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      color: #7d3c98;
+      text-align: center;
+    }
+
+    .custom-dropdown .dropdown-list li:hover {
+      background-color: #8e44ad;
+      color: white;
+    }
+
+    .car-marker {
+      transform-origin: center;
+    }
+
+    .car-marker img {
+      width: 32px;
+      height: 32px;
+      transform: rotate(var(--rotation, 0deg));
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.3));
+    }
+
+    .madurai-tooltip {
+      background: white;
+      border: 2px solid #8e44ad;
+      border-radius: 15px;
+      padding: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .madurai-tooltip::before {
+      border-bottom-color: #8e44ad;
+    }
+
+    .leaflet-tooltip-top.madurai-tooltip {
+      margin-top: -15px;
+    }
+
+    .madurai-tooltip a:hover {
+      background: #d35400 !important;
+    }
+  </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top road-navbar">
+    <div class="container-fluid">
+      <img src="images/klogobg.svg" class="logo-img" alt="Logo">
+
+       <div class="logo-container" id="logoContainer">
+  <img src="./images/bluecarr.gif" alt="Car" class="car-img" loading="lazy">
+  <div class="logo-brand">
+    <span class="brand-text">Kumaran Travels</span>
+    <span class="brand-textname">Kumaran Travels</span>
+  </div>
+</div>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center road-nav">
+
+          <li class="nav-item road-item">
+            <a class="nav-link" href="index.html">🏠 Home</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="service.html">🚗 Services</a>
+          </li>
+          <li class="nav-item dropdown road-item">
+            <a class="nav-link dropdown-toggle" href="#" id="domesticDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              🏝️ Domestic Packages
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="domesticDropdown">
+              <li><a class="dropdown-item" href="tamilnadu.html">Tamil Nadu</a></li>
+              <li><a class="dropdown-item" href="kerala.html">Kerala</a></li>
+              <li><a class="dropdown-item" href="karnataka.html">Karnataka</a></li>
+              <li><a class="dropdown-item" href="andra.html">Andhra</a></li>
+            </ul>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="international.html"> ✈️ International Packages</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="about.html">ℹ️ About Us</a>
+          </li>
+          <li class="nav-item road-item">
+            <a class="nav-link" href="contact.html"> 📞Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Hero Section with Map -->
+  <section class="hero">
+    <div id="map"></div>
+    <!-- Route selector -->
+    <div id="routeSelector" class="route-selector" style="display: none">
+      <label for="routeOption">Select Route:</label>
+      <select id="routeOption">
+        <option value="fastest">Fastest Route</option>
+        <option value="scenic">Scenic Route</option>
+        <option value="historic">Historic Route</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Destination Content -->
+  <div class="container">
+    <div class="destination-header">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="destination-title" id="destinationName"> </h1>
+          <p class="destination-tagline" id="destinationTagline"> </p>
+        </div>
+        <div>
+          <a href="allkarnataka.html" class="btn custom-back-btn d-inline-flex align-items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+              class="bi bi-arrow-left-circle me-2" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0-1A6 6 0 1 0 8 2a6 6 0 0 0 0 12z" />
+              <path fill-rule="evenodd"
+                d="M8.354 11.354a.5.5 0 0 1-.708 0L5.5 9.207l-.354.353a.5.5 0 0 1-.708-.707l1.5-1.5a.5.5 0 0 1 .708 0l1.5 1.5a.5.5 0 0 1 0 .707z" />
+              <path fill-rule="evenodd" d="M11.5 8a.5.5 0 0 1-.5.5H5a.5.5 0 0 1 0-1h6a.5.5 0 0 1 .5.5z" />
+            </svg>
+            <span class="d-none d-sm-inline">Back to All Destinations</span>
+            <span class="d-inline d-sm-none">Back</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Packages Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5 section-title">
+          <div class="d-flex justify-content-center align-items-center flex-sm-wrap destination_names">
+            <h3 class="me-3 destination-names">
+
+            </h3>
+            <div class="custom-dropdown" id="customDropdown">
+              <div class="selected">Day Packages</div>
+              <ul class="dropdown-list">
+                <li data-value="">Day Packages</li>
+                <li data-value="1">1 Day Package</li>
+                <li data-value="2">2 Day Package</li>
+                <li data-value="3">3 Day Package</li>
+                <li data-value="4">4 Day Package</li>
+                <li data-value="custom">Customize Package</li>
+              </ul>
+            </div>
+          </div>
+          <p class="mt-3">
+
+          </p>
+        </div>
+
+        <!-- Packages Container -->
+        <div id="packagesContainer">
+          <!-- Package cards will be dynamically inserted here by JavaScript -->
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="https://forms.gle/qKpo3btNDZfFWBXs8" class="btn-book">Book This Package</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-center">
+        <div class="col-md-4 mb-4">
+          <h5>About Us</h5>
+          <p>
+            We offer safe, comfortable, and reliable travel solutions for local, outstation, airport, and corporate
+            needs across Tamil Nadu and beyond. Our goal is to make your journey memorable and hassle-free.
+          </p>
+        </div>
+        <div class="col-md-4 mb-4 footerlinks">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tamilnadu.html">Domestic Packages</a></li>
+            <li><a href="international.html">International Packages</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact</h5>
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>123, Anna Nagar, Madurai, Tamil Nadu</span>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <span>info@carrentaltours.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap JS + Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+  <script>
+    // First get the URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const destinationSlug = urlParams.get('destination');
+
+    // Map URL slugs to destination names
+    const destinationMap = {
+      'bangalore': 'Bangalore',
+      'mysore': 'Mysore',
+      'udupi': 'Udupi',
+      'hampi': 'Hampi',
+      'coorg': 'Coorg',
+      'chikmagalur': 'Chikmagalur',
+      'gokarna': 'Gokarna',
+      'badami': 'Badami',
+      'belur-halebid': 'BelurHalebid',
+      'shravanabelagola': 'Shravanabelagola',
+      'jogFalls': 'JogFalls',
+      'bandipur': 'Bandipur',
+      'bijapur': 'Bijapur',
+      'bidar': 'Bidar',
+      'murudeshwar': 'Murudeshwar',
+      'karwar': 'Karwar',
+      'sakleshpur': 'Sakleshpur',
+      'shivasamudra': 'Shivasamudra',
+      'srirangapatna': 'Srirangapatna',
+      'chitradurga': 'Chitradurga',
+      'dandeli': 'Dandeli',
+      'kemmangundi': 'Kemmangundi',
+      'bylakuppe': 'Bylakuppe',
+      'nandiHills': 'NandiHills'
+    };
+    // Get the proper destination name
+    const destinationName = destinationMap[destinationSlug] || 'Madurai';
+
+    // Destination coordinates and routes
+    const DESTINATION_COORDINATES = {
+      Bangalore: {
+        coords: [12.9716, 77.5946],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" }
+          ]
+        }
+      },
+      Mysore: {
+        coords: [12.2958, 76.6394],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [12.2958, 76.6394], name: "Mysore" }
+          ]
+        }
+      },
+      Udupi: {
+        coords: [13.3409, 74.7421],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [13.3409, 74.7421], name: "Udupi" }
+          ]
+        }
+      },
+      Hampi: {
+        coords: [15.3350, 76.4600],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [15.3350, 76.4600], name: "Hampi" }
+          ]
+        }
+      },
+      Coorg: {
+        coords: [12.3375, 75.8069],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [12.3375, 75.8069], name: "Coorg" }
+          ]
+        }
+      },
+      Chikmagalur: {
+        coords: [13.3161, 75.7720],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [13.3161, 75.7720], name: "Chikmagalur" }
+          ]
+        }
+      },
+      Gokarna: {
+        coords: [14.5500, 74.3167],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [14.5500, 74.3167], name: "Gokarna" }
+          ]
+        }
+      },
+      Badami: {
+        coords: [15.9223, 75.6805],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [15.9223, 75.6805], name: "Badami" }
+          ]
+        }
+      },
+      BelurHalebid: {
+        coords: [13.1656, 75.8656],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [13.1656, 75.8656], name: "Belur & Halebid" }
+          ]
+        }
+      },
+      Shravanabelagola: {
+        coords: [12.8576, 76.4889],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [12.8576, 76.4889], name: "Shravanabelagola" }
+          ]
+        }
+      },
+      JogFalls: {
+        coords: [14.2294, 74.8113],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [14.2294, 74.8113], name: "Jog Falls" }
+          ]
+        }
+      },
+      Bandipur: {
+        coords: [11.6666, 76.6289],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [11.6666, 76.6289], name: "Bandipur" }
+          ]
+        }
+      },
+      Bijapur: {
+        coords: [16.8302, 75.7100],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [16.8302, 75.7100], name: "Bijapur" }
+          ]
+        }
+      },
+      Bidar: {
+        coords: [17.9229, 77.5175],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [17.9229, 77.5175], name: "Bidar" }
+          ]
+        }
+      },
+      Murudeshwar: {
+        coords: [14.0943, 74.4845],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [14.0943, 74.4845], name: "Murudeshwar" }
+          ]
+        }
+      },
+      Karwar: {
+        coords: [14.8136, 74.1299],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [14.8136, 74.1299], name: "Karwar" }
+          ]
+        }
+      },
+      Sakleshpur: {
+        coords: [12.9413, 75.7847],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [12.9413, 75.7847], name: "Sakleshpur" }
+          ]
+        }
+      },
+      Shivasamudra: {
+        coords: [12.2669, 77.1667],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [12.2669, 77.1667], name: "Shivasamudra" }
+          ]
+        }
+      },
+      Srirangapatna: {
+        coords: [12.4186, 76.6946],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [12.4186, 76.6946], name: "Srirangapatna" }
+          ]
+        }
+      },
+      Chitradurga: {
+        coords: [14.2251, 76.3980],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [14.2251, 76.3980], name: "Chitradurga" }
+          ]
+        }
+      },
+      Dandeli: {
+        coords: [15.2662, 74.6167],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [15.2662, 74.6167], name: "Dandeli" }
+          ]
+        }
+      },
+      Kemmangundi: {
+        coords: [13.5500, 75.7500],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [13.5500, 75.7500], name: "Kemmangundi" }
+          ]
+        }
+      },
+      NandiHills: {
+        coords: [13.3705, 77.6836],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [12.9716, 77.5946], name: "Bangalore" },
+            { coords: [13.3705, 77.6836], name: "Nandi Hills" }
+          ]
+        }
+      },
+      Bylakuppe: {
+        coords: [12.4215, 75.7399],
+        routes: {
+          fastest: [
+            { coords: [9.9252, 78.1198], name: "Madurai" },
+            { coords: [10.52, 78.23], name: "Trichy" },
+            { coords: [12.4215, 75.7399], name: "Bylakuppe" }
+          ]
+        }
+      }
+    };
+    const destinationInfo = DESTINATION_COORDINATES[destinationName] || DESTINATION_COORDINATES.Madurai;
+    const destinationCoords = destinationInfo.coords;
+
+    // Update the page title and header
+    document.getElementById('destinationName').textContent = `${destinationName} Tour`;
+    document.querySelector('.destination-names').textContent = `${destinationName} Tour Packages`;
+    document.title = `${destinationName} Tour | Tamil Nadu Travel`;
+
+    // Initialize map
+    const startPoint = [9.9252, 78.1198];
+    const maduraiPoint = [11.0168, 76.9558];
+    const map = L.map("map").setView(
+      [(startPoint[0] + destinationCoords[0]) / 2, (startPoint[1] + destinationCoords[1]) / 2],
+      8
+    );
+
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+    // Create custom icons
+    const startIcon = L.icon({
+      iconUrl: 'https://cdn-icons-png.flaticon.com/512/2776/2776067.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32]
+    });
+
+    const destinationIcon = L.icon({
+      iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32]
+    });
+
+    const branchIcon = L.icon({
+      iconUrl: 'https://cdn-icons-png.flaticon.com/512/447/447031.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32]
+    });
+
+    // Start point marker
+    L.marker(startPoint, {
+      icon: startIcon,
+      zIndexOffset: 1000
+    }).addTo(map).bindPopup("<b>Starting Point</b><br>Madurai");
+
+    // Destination marker
+    L.marker(destinationCoords, {
+      icon: destinationIcon,
+      zIndexOffset: 1000
+    }).addTo(map).bindPopup(`<b>Destination</b><br>${destinationName}`);
+
+    // Madurai branch marker with location icon and tooltip
+    const maduraiMarker = L.marker(maduraiPoint, {
+      icon: branchIcon,
+      zIndexOffset: 1000
+    }).addTo(map);
+    maduraiMarker.bindTooltip(`
+        <div style="text-align: center;">
+          <strong style="color: #8e44ad;">Our Coimbatore Branch</strong><br>
+          <a href="#" 
+             style="display: inline-block; margin-top: 5px; padding: 4px 12px; 
+                    background: #e67e22; color: white; border-radius: 15px; 
+                    text-decoration: none; font-size: 12px;">
+            Explore Tours
+          </a>
+        </div>
+      `, {
+      permanent: true,
+      direction: 'top',
+      offset: [0, -20],
+      className: 'madurai-tooltip'
+    }).openTooltip();
+
+    // Car setup
+    const carElement = document.createElement("div");
+    carElement.className = "car-marker";
+    carElement.innerHTML = `<img src="images/topcarview.png" class="car-icon" />`;
+
+    const carIcon = L.divIcon({
+      html: carElement,
+      className: "",
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+    });
+
+    // Create smooth route
+    function createSmoothRoute(points) {
+      const route = [];
+      for (let i = 0; i < points.length - 1; i++) {
+        const start = points[i].coords;
+        const end = points[i + 1].coords;
+        const steps = 100;
+
+        for (let j = 0; j <= steps; j++) {
+          const t = j / steps;
+          const lat = start[0] + t * (end[0] - start[0]);
+          const lng = start[1] + t * (end[1] - start[1]);
+          route.push([lat, lng]);
+        }
+      }
+      return route;
+    }
+
+    // Draw dashed route
+    const routePoints = destinationInfo.routes.fastest;
+    const smoothRoute = createSmoothRoute(routePoints);
+
+    L.polyline(routePoints.map(p => p.coords), {
+      color: '#3498db',
+      weight: 3,
+      dashArray: '10, 5',
+      opacity: 0.7
+    }).addTo(map);
+
+    // Car animation
+    const carMarker = L.marker(startPoint, { icon: carIcon }).addTo(map);
+    let currentPosition = 0;
+    let animationId = null;
+    let lastAngle = 0;
+    let hasArrived = false;
+
+    function animateCar() {
+      currentPosition += 0.002;
+      if (currentPosition >= 1) {
+        currentPosition = 1;
+        cancelAnimationFrame(animationId);
+        if (!hasArrived) {
+          triggerConfetti();
+          hasArrived = true;
+          map.setView(destinationCoords, 12, {
+            animate: true,
+            duration: 1
+          });
+        }
+        return;
+      }
+
+      const idx = Math.floor(currentPosition * (smoothRoute.length - 1));
+      const [lat, lng] = smoothRoute[idx];
+      carMarker.setLatLng([lat, lng]);
+      if (idx % 10 === 0) {
+        map.panTo([lat, lng], {
+          animate: true,
+          duration: 0.5,
+          easeLinearity: 0.25
+        });
+      }
+
+      // Calculate rotation
+      if (idx < smoothRoute.length - 1) {
+        const next = smoothRoute[idx + 1];
+        const angle = Math.atan2(next[1] - lng, next[0] - lat) * 180 / Math.PI;
+        lastAngle = angle;
+        carElement.style.setProperty('--rotation', `${angle}deg`);
+      }
+
+      animationId = requestAnimationFrame(animateCar);
+    }
+
+    // Confetti effect
+    function triggerConfetti() {
+      const destPoint = map.latLngToContainerPoint(destinationCoords);
+      const x = destPoint.x / map.getSize().x;
+      const y = destPoint.y / map.getSize().y;
+
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { x, y },
+        colors: ['#8e44ad', '#e67e22', '#27ae60', '#3498db', '#f1c40f']
+      });
+    }
+
+    // Start animation
+    setTimeout(() => {
+      animateCar();
+    }, 1000);
+
+    // Initialize AOS animations
+    AOS.init();
+
+
+  </script>
+</body>
+
+</html>
